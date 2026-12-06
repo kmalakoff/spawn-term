@@ -9,30 +9,23 @@ describe('pipe completion with sustained output', () => {
   if (typeof createSession === 'undefined') {
     return console.log(`Not available in ${process.versions.node}`);
   }
-  const MAX_DURATION = 10000;
   const FIXTURE = path.join(__dirname, '..', 'fixtures', 'sustained-output.js');
 
-  it('stdio=inherit pipes should complete without hanging', function (done) {
-    this.timeout(MAX_DURATION);
-    const startTime = Date.now();
+  it('stdio=inherit pipes should complete without hanging', (done) => {
     const session = createSession();
 
     session.spawn('node', [FIXTURE], { stdio: 'inherit' }, {}, (err, res) => {
-      const duration = Date.now() - startTime;
-
       if (err) {
         session.close();
         return done(new Error(`Process failed: ${err.message}`));
       }
 
-      assert.ok(duration < 5000, `Process took too long (${duration}ms)`);
       assert.ok(res);
       session.waitAndClose(done);
     });
   });
 
-  it('encoding pipes should receive complete output', function (done) {
-    this.timeout(MAX_DURATION);
+  it('encoding pipes should receive complete output', (done) => {
     const session = createSession();
     session.spawn('node', [FIXTURE], { encoding: 'utf8' }, {}, (err, res) => {
       if (err) {

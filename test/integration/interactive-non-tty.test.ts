@@ -13,9 +13,7 @@ describe('session interactive mode with non-TTY', () => {
   // When stdout IS a TTY, interactive mode legitimately waits for user input.
   if (process.stdout.isTTY) return console.log('Skipping non-TTY tests: stdout is a TTY');
 
-  it('should call waitAndClose callback even when interactive=true and stdout is not a TTY', function (done) {
-    this.timeout(5000); // 5 second timeout - should fail fast if bug exists
-
+  it('should call waitAndClose callback even when interactive=true and stdout is not a TTY', (done) => {
     // When stdout is not a TTY (like in CI or when piped), inkApp is null.
     // If interactive=true, the session was waiting for user to press 'q' which never happens.
     // This test verifies the fix: waitAndClose should still call its callback.
@@ -39,9 +37,7 @@ describe('session interactive mode with non-TTY', () => {
     });
   });
 
-  it('should call waitAndClose callback for multiple spawns with interactive=true', function (done) {
-    this.timeout(5000);
-
+  it('should call waitAndClose callback for multiple spawns with interactive=true', (done) => {
     const session = createSession({ interactive: true });
     let completed = 0;
 
@@ -56,9 +52,7 @@ describe('session interactive mode with non-TTY', () => {
     session.spawn(NODE, ['-e', 'console.log("two")'], { stdio: 'inherit' }, { group: 'Group 2' }, onComplete);
   });
 
-  it('should propagate errors correctly with interactive=true on non-TTY', function (done) {
-    this.timeout(5000);
-
+  it('should propagate errors correctly with interactive=true on non-TTY', (done) => {
     const session = createSession({ interactive: true });
 
     session.spawn(NODE, ['-e', 'process.exit(1)'], { stdio: 'inherit' }, {}, (err) => {

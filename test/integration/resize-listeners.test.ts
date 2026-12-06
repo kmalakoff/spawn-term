@@ -26,7 +26,6 @@ describe('resize listeners on a TTY', () => {
   if (process.platform === 'win32') return console.log('Skipping: needs a pseudo-terminal from script(1)');
 
   it('keeps one resize listener on stdout however many steps run', function () {
-    this.timeout(40000);
     const result = runOnPty(STEPS);
     if (!result) return this.skip();
     assert.deepEqual(result.warnings, []);
