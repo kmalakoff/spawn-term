@@ -2,7 +2,7 @@ import assert from 'assert';
 import isVersion from 'is-version';
 import Pinkie from 'pinkie-promise';
 import { createSession } from 'spawn-term';
-import getLines from '../lib/getLines.ts';
+import getLines from '../lib/get-lines.ts';
 
 const isWindows = process.platform === 'win32' || /^(msys|cygwin)$/.test(process.env.OSTYPE ?? '');
 const NODE = isWindows ? 'node.exe' : 'node';

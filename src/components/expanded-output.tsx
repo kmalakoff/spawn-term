@@ -1,7 +1,7 @@
 import { Box, Text } from 'ink';
 import { memo } from 'react';
 import { EXPANDED_MAX_VISIBLE_LINES } from '../constants.ts';
-import AnsiText from '../lib/AnsiText.ts';
+import AnsiText from '../lib/ansi-text.ts';
 import type { Line } from '../types.ts';
 
 const isMac = process.platform === 'darwin';

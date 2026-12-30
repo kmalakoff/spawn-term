@@ -2,7 +2,7 @@ import { arrayFind } from '../compat.ts';
 import { DEFAULT_COLUMN_WIDTH } from '../constants.ts';
 import type { ChildProcess, Line, SessionOptions } from '../types.ts';
 import { LineType } from '../types.ts';
-import { createNavigator, type Navigator } from './Navigator.ts';
+import { createNavigator, type Navigator } from './navigator.ts';
 
 type Listener = () => void;
 type Mode = 'normal' | 'interactive';

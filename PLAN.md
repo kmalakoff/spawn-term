@@ -25,7 +25,7 @@ stdout/stderr → TerminalBuffer.write() → extract rendered lines → display
 npm install @xterm/headless
 ```
 
-### Step 2: Create TerminalBuffer wrapper (`src/lib/TerminalBuffer.ts`)
+### Step 2: Create TerminalBuffer wrapper (`src/lib/terminal-buffer.ts`)
 ```typescript
 import { Terminal } from '@xterm/headless';
 
@@ -85,7 +85,7 @@ Option B: Keep lines array, update it from terminal buffer periodically
 ### Step 4: Create terminal-aware output handler (`src/lib/addTerminalLines.ts`)
 ```typescript
 import { Writable } from 'stream';
-import { TerminalBuffer } from './TerminalBuffer.ts';
+import { TerminalBuffer } from './terminal-buffer.ts';
 
 export type Callback = (lines: string[]) => void;
 
@@ -190,9 +190,9 @@ function updateLines() {
 
 ## Files to Modify
 1. `package.json` - add @xterm/headless dependency
-2. `src/lib/TerminalBuffer.ts` - new file
-3. `src/lib/addTerminalLines.ts` - new file (or modify addLines.ts)
-4. `src/state/processStore.ts` - add setLines method
+2. `src/lib/terminal-buffer.ts` - new file
+3. `src/lib/addTerminalLines.ts` - new file (or modify add-lines.ts)
+4. `src/state/process-store.ts` - add setLines method
 5. `src/session.tsx` - use new terminal-aware handler
 6. `src/types.ts` - possibly update if needed
 

@@ -21,7 +21,7 @@ The entry point for the library. Creates an Ink application and manages spawned 
 └─────────────────────────────────────────────────────────────────┘
 ```
 
-### TerminalBuffer (`src/lib/TerminalBuffer.ts`)
+### TerminalBuffer (`src/lib/terminal-buffer.ts`)
 
 Wraps @xterm/headless to provide a virtual terminal buffer per process. This is the key component that makes ANSI interpretation work.
 
@@ -49,7 +49,7 @@ Raw Output                    TerminalBuffer                  Rendered Output
 
 The xterm buffer maintains the actual terminal state, and `getLines()` extracts the rendered content.
 
-### ProcessStore (`src/state/processStore.ts`)
+### ProcessStore (`src/state/process-store.ts`)
 
 Centralized state management using a subscription pattern compatible with React's `useSyncExternalStore`.
 
@@ -64,11 +64,11 @@ getErrorLines(): { processName, lines }[] // For error footer display
 
 React components rendered by Ink:
 
-- **App.tsx** - Main container, keyboard handling, layout
-- **CompactProcessLine.ts** - Single-line process status with spinner
-- **ExpandedOutput.ts** - Scrollable output view for a process
-- **ErrorFooter.ts** - Collapsible error display for non-interactive mode
-- **StatusBar.ts** - Running/done/error counts
+- **app.tsx** - Main container, keyboard handling, layout
+- **compact-process-line.ts** - Single-line process status with spinner
+- **expanded-output.ts** - Scrollable output view for a process
+- **error-footer.ts** - Collapsible error display for non-interactive mode
+- **status-bar.ts** - Running/done/error counts
 
 ## Data Flow
 
@@ -190,7 +190,7 @@ reset(): void {
 | File | Purpose |
 |------|---------|
 | `src/session.tsx` | Session lifecycle, Ink setup, process spawning |
-| `src/lib/TerminalBuffer.ts` | xterm wrapper for ANSI interpretation |
-| `src/state/processStore.ts` | Centralized state, line extraction |
-| `src/components/App.tsx` | Main UI, keyboard handling |
+| `src/lib/terminal-buffer.ts` | xterm wrapper for ANSI interpretation |
+| `src/state/process-store.ts` | Centralized state, line extraction |
+| `src/components/app.tsx` | Main UI, keyboard handling |
 | `src/types.ts` | TypeScript types including ChildProcess |

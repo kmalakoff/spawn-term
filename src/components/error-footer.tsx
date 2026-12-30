@@ -2,7 +2,7 @@ import { Box, Text } from 'ink';
 import { memo, type ReactElement } from 'react';
 import type { Line } from '../types.ts';
 import { LineType } from '../types.ts';
-import Divider from './Divider.ts';
+import Divider from './divider.ts';
 
 type ErrorGroup = {
   processName: string;

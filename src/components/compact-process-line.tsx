@@ -1,15 +1,15 @@
 import { Box, Text } from 'ink';
 import { memo, useMemo } from 'react';
 import { SPINNER } from '../constants.ts';
-import ansiRegex from '../lib/ansiRegex.ts';
-import { clipText } from '../lib/clipText.ts';
+import ansiRegex from '../lib/ansi-regex.ts';
+import { clipText } from '../lib/clip-text.ts';
 import figures from '../lib/figures.ts';
 import { calculateColumnWidth } from '../lib/format.ts';
-import { useStore } from '../state/StoreContext.ts';
-import { useSharedWindowSize } from '../state/WindowSizeContext.ts';
+import { useStore } from '../state/store-context.ts';
+import { useSharedWindowSize } from '../state/window-size-context.ts';
 import type { ChildProcess, Line } from '../types.ts';
 import { LineType } from '../types.ts';
-import Spinner from './Spinner.ts';
+import Spinner from './spinner.ts';
 
 const ansi = ansiRegex();
 

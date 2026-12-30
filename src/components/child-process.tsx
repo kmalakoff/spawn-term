@@ -4,7 +4,7 @@ import { SPINNER } from '../constants.ts';
 import figures from '../lib/figures.ts';
 import type { ChildProcess as ChildProcessT, Line, State } from '../types.ts';
 import { LineType } from '../types.ts';
-import Spinner from './Spinner.ts';
+import Spinner from './spinner.ts';
 
 const BLANK_LINE = { type: LineType.stdout, text: '' };
 

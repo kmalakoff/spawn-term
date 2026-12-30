@@ -1,6 +1,6 @@
 import { Box, Text, useStdout } from 'ink';
 import { memo, useLayoutEffect, useRef } from 'react';
-import { useSharedWindowSize } from '../state/WindowSizeContext.ts';
+import { useSharedWindowSize } from '../state/window-size-context.ts';
 import type { Line } from '../types.ts';
 
 const isMac = process.platform === 'darwin';

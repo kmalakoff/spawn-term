@@ -1,4 +1,4 @@
-import { loadInk } from './lib/loadInk.ts';
+import { loadInk } from './lib/load-ink.ts';
 import type { ProcessOptions, SessionOptions, SpawnError, SpawnOptions, TerminalCallback } from './types.ts';
 
 export interface Session {

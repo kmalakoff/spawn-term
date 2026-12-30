@@ -4,12 +4,12 @@ import { render } from 'ink';
 import oo from 'on-one';
 import Queue from 'queue-cb';
 
-import App from './components/App.ts';
+import App from './components/app.ts';
 import { DEFAULT_MAX_FPS } from './constants.ts';
-import concatWritable from './lib/concatWritable.ts';
-import formatArguments from './lib/formatArguments.ts';
-import { TerminalBuffer } from './lib/TerminalBuffer.ts';
-import { ProcessStore } from './state/processStore.ts';
+import concatWritable from './lib/concat-writable.ts';
+import formatArguments from './lib/format-arguments.ts';
+import { TerminalBuffer } from './lib/terminal-buffer.ts';
+import { ProcessStore } from './state/process-store.ts';
 import type { ProcessOptions, SessionOptions, SpawnError, SpawnOptions, TerminalCallback } from './types.ts';
 
 export interface Session {

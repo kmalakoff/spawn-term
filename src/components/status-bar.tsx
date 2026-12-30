@@ -2,7 +2,7 @@ import { Box, Text } from 'ink';
 import { memo } from 'react';
 import { SPINNER } from '../constants.ts';
 import figures from '../lib/figures.ts';
-import Spinner from './Spinner.ts';
+import Spinner from './spinner.ts';
 
 type Props = {
   running: number;

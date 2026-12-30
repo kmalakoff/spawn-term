@@ -1,15 +1,15 @@
 import { Box, Text, useApp, useInput, useStdin, useWindowSize } from 'ink';
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { EXPANDED_MAX_VISIBLE_LINES } from '../constants.ts';
-import type { ProcessStore } from '../state/processStore.ts';
-import { StoreContext } from '../state/StoreContext.ts';
-import { useSharedWindowSize, WindowSizeContext } from '../state/WindowSizeContext.ts';
-import CompactProcessLine from './CompactProcessLine.ts';
-import Divider from './Divider.ts';
-import ErrorFooter from './ErrorFooter.ts';
-import ExpandedOutput from './ExpandedOutput.ts';
-import FullscreenOverlay from './FullscreenOverlay.ts';
-import StatusBar from './StatusBar.ts';
+import type { ProcessStore } from '../state/process-store.ts';
+import { StoreContext } from '../state/store-context.ts';
+import { useSharedWindowSize, WindowSizeContext } from '../state/window-size-context.ts';
+import CompactProcessLine from './compact-process-line.ts';
+import Divider from './divider.ts';
+import ErrorFooter from './error-footer.ts';
+import ExpandedOutput from './expanded-output.ts';
+import FullscreenOverlay from './fullscreen-overlay.ts';
+import StatusBar from './status-bar.ts';
 
 const isMac = process.platform === 'darwin';
 

@@ -1,4 +1,4 @@
-import ansiRegex from './ansiRegex.ts';
+import ansiRegex from './ansi-regex.ts';
 
 const regex = ansiRegex();
 

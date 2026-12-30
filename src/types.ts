@@ -30,7 +30,7 @@ export type Line = {
 export type State = 'running' | 'error' | 'success';
 
 // Import type for TerminalBuffer (avoid circular dependency)
-import type { TerminalBuffer } from './lib/TerminalBuffer.ts';
+import type { TerminalBuffer } from './lib/terminal-buffer.ts';
 
 // Internal representation of a child process
 export type ChildProcess = {
@@ -43,5 +43,5 @@ export type ChildProcess = {
   terminalBuffer?: TerminalBuffer;
   expanded?: boolean;
   /** @internal Per-process scroll navigation state */
-  scrollNav?: import('./state/Navigator.ts').Navigator;
+  scrollNav?: import('./state/navigator.ts').Navigator;
 };

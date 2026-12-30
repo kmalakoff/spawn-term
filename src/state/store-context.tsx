@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react';
-import type { ProcessStore } from './processStore.ts';
+import type { ProcessStore } from './process-store.ts';
 
 export const StoreContext = createContext<ProcessStore | null>(null);
 
